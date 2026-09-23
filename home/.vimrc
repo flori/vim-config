@@ -76,7 +76,6 @@ set number " Shows absolute line numbers in the left margin
 set ruler " Displays cursor position in status line
 set showmatch " Highlights matching parentheses, brackets, and braces when cursor is on them
 set showmode " Displays current mode (INSERT, VISUAL, etc.) in status line
-set statusline=\ ☠\ %<%f\ ⚐\ %y%m%r%*\ ❑\ %n%=✎\ %(%l:%c\%)\ ⇨\ %P " Custom status line with icons and information: file name, file type, read-only indicator, buffer number, line/column position, percentage through file
 set t_Co=256 " Sets terminal color capability to 256 colors
 set title " Sets terminal window title to current filename
 set visualbell t_vb= " Uses visual bell (flash screen) instead of audible bell for errors
@@ -455,10 +454,17 @@ if has("autocmd")
       autocmd BufWriteCmd *.enc call EncryptOnSave()
   augroup END
 
+  augroup StatuslineSwitch
+    autocmd!
+    autocmd WinEnter,BufEnter * setlocal statusline=%!StatuslineActive()
+    autocmd WinLeave,BufLeave * setlocal statusline=%!StatuslineInactive()
+  augroup END
+
   au! BufRead,BufNewFile *.rl set filetype=ragel
 
   autocmd BufWritePre .vimrc,*.rb,*.rake,*.slim,*.haml,*.js,*.jsx,*.c,*.cpp,*.java,*.h :%s/\s\+$//e
   autocmd BufWritePre Rakefile,.vimrc,*.rb,*.rake,*.slim,*.haml,*.js,*.jsx,*.c,*.cpp,*.java,*.h,*.md :retab
+
 end
 
 " Functions
@@ -1060,6 +1066,17 @@ function! ResetFiles()
     echo 'Resetting files cache succeeded.'
   endif
   execute 'Files'
+endfunction
+
+" Define functions for active and inactive statuslines
+function! StatuslineActive() abort
+  " Custom status line with icons and information: file name, file type, read-only indicator, buffer number, line/column position, percentage through file
+  return ' 📂 %<%f ⚐ %y%m%r%* ❑ %n%=✎ %(%l:%c%) ⇨ %P'
+endfunction
+
+function! StatuslineInactive() abort
+  " Custom status line with icons and information: file name, file type, read-only indicator, buffer number, line/column position, percentage through file
+  return ' 📁 %<%f ⚐ %y%m%r%* ❑ %n%=✎ %(%l:%c%) ⇨ %P'
 endfunction
 
 " Commands
