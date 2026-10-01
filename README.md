@@ -37,7 +37,8 @@ Before installing, make sure you have GNU Stow installed:
 
 - On your OS …
 
-This ensures that the `install.sh` script can properly create symlinks in your home directory using GNU Stow.
+This ensures that the `install.sh` script can properly create symlinks in your
+home directory using GNU Stow.
 
 ```bash
 git clone --recurse-submodules https://github.com/flori/vim-config.git vim-config
@@ -57,8 +58,15 @@ to the [main configuration file](./.vimrc).
 - Git for plugin management
 - FZF for enhanced search capabilities
 - External tools from Ruby gems:
-  - [`utils`](https://github.com/flori/utils) gem: `discover`, `create_tags`, `create_cstags`, `edit`, `probe`, `classify`, `code_comment`
-  - [`ollama_chat`](https://github.com/flori/ollama_chat) gem: `ollama_chat_send` for Ollama integration
+  - [`utils`](https://github.com/flori/utils) gem: `classify`, `code_comment`,
+    `code_indexer`, `commit_message`, `discover`, `edit`, `irb_client`,
+    `probe`, `search`
+  - [`ollama_chat`](https://github.com/flori/ollama_chat) gem:
+    `ollama_chat_send` for Ollama integration
+  - [`complex_config`](https://github.com/flori/complex_config) gem:
+    `complex_config` for `.enc` file encryption/decryption
+  - A `ctc` script on `$PATH`: copies stdin to the system clipboard (wraps
+    `wl-copy`/`xclip`/`xsel`/`pbcopy` for cross-platform access)
 
 ## 🛠️ Plugin Management
 
