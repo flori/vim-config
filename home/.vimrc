@@ -213,8 +213,8 @@ noremap <leader>t :Tags<CR>
 noremap <leader>d :call ResetFiles()<CR>
 noremap <leader>g :call Grep()<CR>
 noremap <leader>G :call Grep(expand('<cword>'))<CR>
-noremap <leader>H :call FuncHistory()<CR>
-noremap <leader>h :call LinesHistory()<CR>
+noremap <leader>hf :call FuncHistory()<CR>
+noremap <leader>hl :call LinesHistory()<CR>
 noremap <leader>/ :let @/=''<CR>
 
 " Copy and Paste Mappings
