@@ -495,7 +495,7 @@ call SetPath()
 " Filebits Configuration
 
 " Makes the current file executable by setting execute permissions:
-function! MakeFileExecutable()
+function! GrantExec()
   checktime
   execute 'au FileChangedShell ' . expand('%') . ' :echo'
   call system('chmod a+x ' . expand('%'))
@@ -504,7 +504,7 @@ function! MakeFileExecutable()
 endfunction
 
 " Removes execute permissions from the current file:
-function! MakeFileNonExecutable()
+function! RevokeExec()
   checktime
   execute 'au FileChangedShell ' . expand('%') . ' :echo'
   call system('chmod a-x ' . expand('%'))
@@ -1091,8 +1091,8 @@ command! -nargs=? CodeIndexer call CodeIndexer(<f-args>)
 command! -range Symbolhash <line1>,<line2>call Symbolhash()
 command! -range PrintGivenRange <line1>,<line2>call PrintGivenRange()
 command! -nargs=* -complete=file Edit call Edit(<f-args>)
-command! -nargs=* MakeFileExecutable call MakeFileExecutable()
-command! -nargs=* MakeFileNonExecutable call MakeFileNonExecutable()
+command! -nargs=* GrantExec call GrantExec()
+command! -nargs=* RevokeExec call RevokeExec()
 command! -range SSLCertInfo <line1>,<line2> :!sed 's/ *//' | tee >(openssl x509 -inform pem -subject -ext subjectAltName -fingerprint -issuer -sha256 -dates) | cat
 command! ProbeToggleCoverage call ProbeToggleCoverage()
 command! -nargs=? ProbeFormatter call ProbeFormatter(<f-args>)
