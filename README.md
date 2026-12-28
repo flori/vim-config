@@ -23,7 +23,7 @@ project-aware settings.
 ### Development Tools
 - **Code navigation**: Tags, cscope, and grep integration
 - **Testing support**: Probe integration for test debugging
-- **AI assistance**: Ollama chat integration
+- **AI assistance**: CamelChat integration
 - **Git integration**: Fugitive plugin support
 - **Code formatting**: Automatic formatting on save
 
@@ -61,8 +61,8 @@ to the [main configuration file](./.vimrc).
   - [`utils`](https://github.com/flori/utils) gem: `classify`, `code_comment`,
     `code_indexer`, `commit_message`, `discover`, `edit`, `irb_client`,
     `probe`, `search`
-  - [`ollama_chat`](https://github.com/flori/ollama_chat) gem:
-    `ollama_chat_send` for Ollama integration
+  - [`camel_chat`](https://github.com/flori/camel_chat) gem:
+    `camel_chat_send` for LLM chat integration
   - [`complex_config`](https://github.com/flori/complex_config) gem:
     `complex_config` for `.enc` file encryption/decryption
   - A `ctc` script on `$PATH`: copies stdin to the system clipboard (wraps

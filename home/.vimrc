@@ -248,9 +248,10 @@ nnoremap <leader>pa :silent w<CR>:call ProbeAll(ProbeGetDefaultDir())<CR>
 noremap <leader>pl :silent w<CR>:call ProbeListen()<CR>
 nnoremap <leader>pr :silent w<CR>:call ProbeRun(ProbeGetDefaultDir())<CR>
 
-" Ollama Mappings
-noremap <leader>o :call OllamaChatSend()<CR>
-noremap <leader>i :!echo "/input path %:p"\|ollama_chat_send -t<CR><C-l>
+" CamelChat Mappings
+noremap <leader>o :call CamelChatSend()<CR>
+noremap <leader>i :!echo "/input path %:p"\|camel_chat_send -t<CR><C-l>
+
 noremap <leader>cm :.!git dfc\|commit_message<CR>
 noremap <leader>cc :call Comment()<CR>
 
@@ -671,14 +672,14 @@ function! ProbeFormatter(formatter="")
   endif
 endfunction
 
-" Ollama Interaction Configuration
+" CamelChat Interaction Configuration
 
-" Sends code snippet to Ollama chat session with filetype context:
-function! OllamaChatSend() range
+" Sends code snippet to CamelChat session with filetype context:
+function! CamelChatSend() range
   let buf = bufnr()
   let input = join(getbufline(buf, a:firstline, a:lastline), "\n")
   let input = "Take note of the following code snippet (" . &filetype . ") **AND** await further instructions:\n\n```\n" . input . "\n```\n"
-  call system('ollama_chat_send', input)
+  call system('camel_chat_send', input)
 endfunction
 
 " Generates code comments using external tool, stores result in register, and inserts it above current line:
